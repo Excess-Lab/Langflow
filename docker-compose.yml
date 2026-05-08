@@ -1,0 +1,22 @@
+services:
+  langflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: local/langflow:1.9.0
+    container_name: langflow
+    ports:
+      - "7860:7860"
+    environment:
+      LANGFLOW_HOST: 0.0.0.0
+      LANGFLOW_PORT: 7860
+      LANGFLOW_AUTO_LOGIN: "true"
+      LANGFLOW_SKIP_AUTH_AUTO_LOGIN: "true"
+      LANGFLOW_SUPERUSER: langflow
+      LANGFLOW_SUPERUSER_PASSWORD: langflow
+    volumes:
+      - langflow-data:/root/.langflow
+    restart: unless-stopped
+
+volumes:
+  langflow-data:
